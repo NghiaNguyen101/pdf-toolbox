@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Source page. `node build.mjs` turns this (plus main.js, style.css and the modules
+     they import) into the self-contained ../index.html. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Toolbox</title>
+    <meta name="description" content="Free PDF tools that run entirely in your browser. Your files never leave your device." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M10 7h9l5 5v13H10z' fill='white'/%3E%3C/svg%3E" />
+    <!-- Security: the page may only load code from itself and jsDelivr, and may only send
+         requests to those (plus Google Fonts). Even if a library were tampered with, it
+         couldn't upload your files anywhere else. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#2563eb" />
+    <!-- Libraries come from jsDelivr: open the connection early. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="#/" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" /><path d="M10 7h9l5 5v13H10z" /></svg>
+        </span>
+        PDF Toolbox
+      </a>
+      <span class="privacy-pill" title="Every tool runs in this browser tab. Nothing is uploaded.">🔒 <span class="long">Files never leave your device</span><span class="short">On-device</span></span>
+    </header>
+    <main id="app"><noscript>PDF Toolbox needs JavaScript to run.</noscript></main>
+    <footer class="site-footer">
+      <h2>Privacy &amp; terms</h2>
+      <div class="terms-grid">
+        <section>
+          <h3>🔒 Your files stay on your device</h3>
+          <p>Every tool runs inside this browser tab. Your PDFs and other files are never uploaded to any server. There are no accounts, no cookies and no analytics.</p>
+        </section>
+        <section>
+          <h3>🌐 Outside services the page uses</h3>
+          <p>To work, the page downloads open-source libraries from the jsDelivr CDN, and “Sign PDF” loads handwriting fonts from Google Fonts. Like any website, those services see your IP address when they send these files. They never receive your documents.</p>
+        </section>
+        <section>
+          <h3>⚖️ Terms</h3>
+          <p>Free to use, provided as is, without any warranty. Results can differ from the original, especially for complex conversions, so check them and keep a copy of important documents before editing.</p>
+        </section>
+      </div>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
